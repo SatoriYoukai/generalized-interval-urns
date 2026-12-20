@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={Conditional negative association for generalized interval urn measures}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\title{Conditional negative association for generalized interval urn measures}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Place labelled balls independently in urns, with an arbitrary distribution
+for each ball. Given interval restrictions on the counts in any subset
+of the urns, we prove that the remaining counts are negatively associated.
+Consequently, recording only the interval containing each count gives
+a conditionally negatively associated vector for every choice of
+interval partitions. This answers Question~13 of Kahn and Neiman and
+Question~7.1 of Chan. The key observation is that the monotonicity of
+conditional means with respect to interval endpoints controls the
+covariance with each restricted count. Conservation of the total count
+then supplies a coordinate for a Feder--Mihail induction.
+\end{abstract}
+
+\section{The interval question}
+
+Let $\sigma(1),\ldots,\sigma(m)$ be independent random variables in
+$[n]=\{1,\ldots,n\}$, with
+\[
+ \Prob(\sigma(i)=j)=p_{ij},\qquad p_{ij}\ge 0,\qquad
+ \sum_{j=1}^n p_{ij}=1.
+\]
+Ball $i$ goes to urn $\sigma(i)$. Write $B_j=|\sigma^{-1}(j)|$ and
+$B_U=(B_j)_{j\in U}$. For a set $S\subseteq[n]$ and integer endpoints
+$a,b\in\Z^S$, put
+\[
+ D_S(a,b)=\{a_j\le B_j\le b_j\text{ for all }j\in S\}.
+\]
+Call the urns outside $S$ free. We write $\E_D$, $\Cov_D$ and $\Var_D$
+for expectation, covariance and variance under conditioning on an event
+$D$ of positive probability. Increasing means nondecreasing in the
+coordinatewise order.
+
+\begin{theorem}\label{thm:counts}
+Let $S,U,V\subseteq[n]$ be pairwise disjoint. Suppose that
+$D=D_S(a,b)$ has positive probability. Then for all increasing
+$f:\Z^U\to\R$ and $g:\Z^V\to\R$,
+\begin{equation}\label{eq:NA}
+ \Cov_D\big(f(B_U),g(B_V)\big)\le 0 .
+\end{equation}
+\end{theorem}
+
+For each urn $j$ choose integer cut points
+\[
+ 0=c_0(j)<c_1(j)<\cdots<c_{k_j}(j)=m+1.
+\]
+Let $X_j=t$ when $c_t(j)\le B_j<c_{t+1}(j)$, with $0\le t<k_j$.
+The law of $X$ is a generalized interval urn measure.
+
+\begin{corollary}\label{cor:CNA}
+The vector $X$ is conditionally negatively associated. For any pairwise
+disjoint $S,U,V$, any $D=\{X_S=x_S\}$ of positive probability, and any
+increasing events $A$ and $H$ determined respectively by $X_U$ and $X_V$,
+\[
+ \Prob(A\cap H\mid D)\le \Prob(A\mid D)\Prob(H\mid D).
+\]
+This includes $S=\varnothing$ and arbitrary two-interval partitions.
+\end{corollary}
+
+\begin{proof}
+Take $a_j=c_{x_j}(j)$ and $b_j=c_{x_j+1}(j)-1$ for $j\in S$.
+Then $D=D_S(a,b)$. The map taking a count to its interval index
+is increasing. Extend it to $\Z$ by keeping its values constant below
+$0$ and above $m$. Composing the two event indicators with the respective
+coordinate maps gives increasing functions $f$ and $g$ in
+Theorem~\ref{thm:counts}. Their conditional covariance is the difference
+between the two sides of the asserted inequality.
+\end{proof}
+
+Kahn and Neiman \cite[Question~13]{KN} asked whether conditional negative
+association extends to nonidentically distributed balls. Chan
+\cite[Theorems~1.2 and~1.3]{Chan} proved this for nonempty-urn indicators
+and for exact counts, and asked about general thresholds and intervals
+in \cite[Question~7.1]{Chan}. Conditioning on an interval index can
+mix several exact counts. Theorem~\ref{thm:counts} handles this
+conditioning directly.
+
+We use Chan's refinement of the free urns by ball labels
+\cite[Section~6]{Chan}. The point is to find a suitable coordinate for the
+resulting binary induction. We do so by adding covariance inequalities
+for individual urns, including the urns whose counts are restricted.
+This bypasses the normalized matching property of a conditional set of
+ball labels asked for in \cite[Question~17]{KN}. We leave that question
+and the more general problem about grouped placement indicators
+\cite[Question~16]{KN} aside.
+
+\section{Moving the endpoints}
+
+We give a self-contained count version of the monotonicity principle
+of Kahn and Neiman \cite[Theorem~14]{KN}, whose formulation concerns
+the set of balls in a distinguished urn. The deletion step is the
+marking identity of \cite[Observation~7]{KN}. For related induction
+arguments with one-sided bounds and exact counts, see Hu and Xie
+\cite[Theorem~2.2]{HX}.
+
+\begin{lemma}\label{lem:move}
+Fix disjoint $S,U$ and an increasing $f:\Z^U\to\R$. Write $F=f(B_U)$.
+If $a\le a'$ and $b\le b'$ coordinatewise, and both conditioning events
+have positive probability, then
+\begin{equation}\label{eq:move}
+ \E_{D_S(a,b)}F\ \ge\ \E_{D_S(a',b')}F .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Induct on the number of balls, allowing arbitrary finite label sets.
+With no balls $F$ is constant. Assume the lemma for one fewer ball,
+uniformly in all the other data.
+
+First fix an urn $k\notin U$ and any interval restrictions
+$R=D_C(a,b)$ on a set $C$ disjoint from $U\cup\{k\}$. Write
+$R_r=R\cap\{B_k=r\}$. We claim that for any $s<t$ with
+$\Prob(R_s)\Prob(R_t)>0$,
+\begin{equation}\label{eq:layer}
+ \E_{R_s}F\ \ge\ \E_{R_t}F .
+\end{equation}
+On $R_t$ mark a uniformly chosen ball in urn $k$. This is possible
+since $t>s\ge0$. Write $B^{(-i)}$ for the counts obtained by omitting
+ball $i$, and put
+\[
+ T_i=\{B^{(-i)}_k=t-1,\quad
+          a_\ell\le B^{(-i)}_\ell\le b_\ell\ (\ell\in C)\}.
+\]
+For any event $W$ depending only on the other balls, the probability
+under $R_t$ that $i$ is marked and $W$ occurs is
+\[
+ \frac{p_{ik}}{t\,\Prob(R_t)}\Prob(T_i\cap W).
+\]
+Indeed, the mark contributes the factor $1/t$ and the placement of $i$
+is independent of the other placements. Thus for every mark $i$ of
+positive probability the remaining balls have their original law
+conditioned on $T_i$. As $k\notin U$, the upper mean $\E_{R_t}F$ is a
+weighted average of the numbers
+\[
+ M_i=\E_{T_i} f(B^{(-i)}_U)
+\]
+over these marks.
+
+Fix one such $i$. In the lower layer $R_s$, expose the destination $j$
+of this same ball. In each positive-probability branch the remaining
+balls have their original law conditioned on
+\[
+ L_{ij}=\left\{
+ \begin{aligned}
+  &B^{(-i)}_k=s-\ind_{\{j=k\}},\\
+  &a_\ell-\ind_{\{j=\ell\}}\le B^{(-i)}_\ell
+      \le b_\ell-\ind_{\{j=\ell\}}\quad(\ell\in C)
+ \end{aligned}\right\}.
+\]
+This follows again by independence. Both endpoints in every coordinate
+of $L_{ij}$ are at most the corresponding endpoints of $T_i$, since
+$s-\ind_{\{j=k\}}\le t-1$. The induction hypothesis on $C\cup\{k\}$
+therefore gives
+\[
+ \E_{L_{ij}}f(B^{(-i)}_U)\ge M_i .
+\]
+Restoring ball $i$ at $j$ can only increase the test function. Averaging
+over $j$ gives $\E_{R_s}F\ge M_i$ for each possible mark $i$. Averaging
+over the marks proves \eqref{eq:layer}. This comparison uses no
+intermediate layers and discards all branches of zero probability.
+
+Now hold the restrictions on all but one urn of $S$ fixed. The mean
+over an interval in the remaining urn is an average of the layer
+means in \eqref{eq:layer}, weighted by their probabilities. Raising
+the upper endpoint adds only layers with means at most the previous
+average. Raising the lower endpoint removes only layers with means
+at least the retained average. To pass between the two boxes in
+\eqref{eq:move}, first raise all upper endpoints one at a time, then
+all lower endpoints. Every box in the first phase contains the initial
+box and every box in the second contains the final one. All conditional
+means used in this argument are therefore defined. This proves the
+induction step.
+\end{proof}
+
+\section{A coordinate in the first set}
+
+Let $S,U,V,D,f,g$ be as in Theorem~\ref{thm:counts}, and put
+$F=f(B_U)$ and $G=g(B_V)$. We first show that
+\begin{equation}\label{eq:outside}
+ \Cov_D(F,B_k)\le0\qquad(k\notin U).
+\end{equation}
+In particular, $k$ may belong to $S$. In that case keep the constraints
+on $S\setminus\{k\}$ and replace the interval at $k$ by a singleton.
+If $k$ is free, just add the singleton constraint. In either case
+Lemma~\ref{lem:move} shows that
+\[
+ h(r)=\E_{D\cap\{B_k=r\}}F
+\]
+is decreasing on the support of $B_k$ under $D$. For independent copies
+$Y,Y'$ of that conditional count we have
+\[
+ 2\Cov_D(F,B_k)=
+ \E\big[(h(Y)-h(Y'))(Y-Y')\big]\le0,
+\]
+by expanding the product and conditioning on the count.
+
+Since $\sum_k B_k=m$ identically, \eqref{eq:outside} gives
+\[
+ \sum_{k\in U}\Cov_D(F,B_k)
+ =-\sum_{k\notin U}\Cov_D(F,B_k)\ge0 .
+\]
+Thus if $U$ is nonempty we can choose $k\in U$ with
+\begin{equation}\label{eq:signs}
+ \Cov_D(F,B_k)\ge0,\qquad \Cov_D(G,B_k)\le0 .
+\end{equation}
+The second inequality follows from \eqref{eq:outside} applied to $G$,
+since $k\notin V$.
+
+\begin{lemma}\label{lem:binary}
+Theorem~\ref{thm:counts} holds if each $B_j$ for $j\in U$ takes values
+in $\{0,1\}$ almost surely under $D$.
+\end{lemma}
+
+\begin{proof}
+We use a Feder--Mihail induction on $|U|$, with arbitrary interval
+restrictions throughout. For $U=\varnothing$, $F$ is constant.
+Otherwise choose $k$ as in \eqref{eq:signs} and put $Y=B_k$.
+For each $r$ with $\Prob(D\cap\{Y=r\})>0$, the event
+$D_r=D\cap\{Y=r\}$ adds one interval restriction, on urn $k$.
+Fixing the $k$th argument of $f$ at $r$ leaves an increasing function
+on $U\setminus\{k\}$, whose counts are still binary under $D_r$.
+The induction hypothesis gives $\Cov_{D_r}(F,G)\le0$.
+
+If $Y$ is constant under $D$, this proves the claim. Otherwise,
+each conditional mean $\E_D[F\mid Y]$ and $\E_D[G\mid Y]$ is affine
+in $Y$ on its two values. Taking covariance with $Y$ shows that
+their slopes are $\Cov_D(F,Y)/\Var_D(Y)$ and
+$\Cov_D(G,Y)/\Var_D(Y)$, respectively. Decomposing the covariance
+into the average within the two layers and the covariance of their
+means now gives
+\[
+ \Cov_D(F,G)
+ =\sum_{r=0}^1\Prob(Y=r\mid D)\Cov_{D_r}(F,G)
+   +\frac{\Cov_D(F,Y)\Cov_D(G,Y)}{\Var_D(Y)}
+ \le0
+\]
+by \eqref{eq:signs}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:counts}]
+Following \cite[Section~6.1]{Chan}, keep the urns in $S$ intact and replace
+each free urn $j$ by urns $(i,j)$ indexed by the balls. If
+$\sigma(i)=j$ with $j$ free, send ball $i$ to $(i,j)$ instead.
+This deterministic change for each ball preserves independence.
+Every new urn $(i,j)$ has count $Y_{ij}=\ind_{\{\sigma(i)=j\}}$.
+The event $D$ is unchanged, and $B_j=\sum_iY_{ij}$ for every free $j$.
+
+Composing $f$ and $g$ with these sums yields increasing functions on
+the disjoint sets $[m]\times U$ and $[m]\times V$ of new urns. Their
+values are exactly $F$ and $G$. Lemma~\ref{lem:binary} in the refined
+model proves \eqref{eq:NA}.
+\end{proof}
+
+\section*{Scope of the formalization}
+In Lean~4, Theorem~\ref{thm:counts} is
+\texttt{Urn.conditional\_negative\_association}. For $M_D(H)=\E[\ind_D H]$
+it uses the equivalent inequality
+\[
+ M_D(FG)\Prob(D)\le M_D(F)M_D(G),
+\]
+obtained by multiplying \eqref{eq:NA} by $\Prob(D)^2$. This form
+also holds trivially at zero mass. The theorem
+\texttt{Urn.interval\_cna} specializes the result to cut points and
+increasing events as in Corollary~\ref{cor:CNA}.
+
+\paragraph{AI disclosure.}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI Codex with GPT models developed all proofs, wrote the manuscript
+and the Lean code, and conducted the internal reviews.
+There has been no independent human verification.
+
+\begin{thebibliography}{3}
+\raggedright
+\bibitem{Chan}
+S.~H.~Chan,
+\emph{Normalized matching property for competing urn models},
+\href{https://arxiv.org/abs/2509.06273v1}{arXiv:2509.06273v1} (2025).
+\bibitem{HX}
+T.~Hu and C.~Xie,
+\emph{Negative dependence in the balls and bins experiment with
+applications to order statistics},
+\href{https://doi.org/10.1016/j.jmva.2005.09.008}{J. Multivariate Anal.
+\textbf{97} (2006), 1342--1354}.
+\bibitem{KN}
+J.~Kahn and M.~Neiman,
+\emph{Conditional negative association for competing urns},
+\href{https://doi.org/10.1002/rsa.20395}{Random Structures Algorithms
+\textbf{41} (2012), 262--281}.
+Numbering follows \href{https://arxiv.org/abs/1001.0610v1}{arXiv:1001.0610v1}.
+\end{thebibliography}
+\end{document}
